@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daur Ulang Plastik Menjadi Produk - MPI IAIN Parepare</title>
+  <style>
+    :root {
+      --bg-page: #f1f3f5;
+      --bg-card: #ffffff;
+      --bg-soft: #e9ecef;
+      --border-color: #dee2e6;
+      --text-primary: #212529;
+      --text-secondary: #495057;
+      --text-muted: #6c757d;
+      --accent-dark: #343a40;
+      --accent-hover: #212529;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 28px 16px 48px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .badge-prodi {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      background-color: var(--accent-dark);
+      border-radius: 50%;
+    }
+
+    .header h1 {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .header h1 span {
+      color: var(--text-muted);
+    }
+
+    .header .subtitle {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      max-width: 450px;
+      margin: 0 auto 6px;
+    }
+
+    .header .institution {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 6px;
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 13px 16px 13px 40px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-card);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-dark);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      padding-bottom: 6px;
+      margin-bottom: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent-dark);
+      color: #ffffff;
+      border-color: var(--accent-dark);
+    }
+
+    .product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-image-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 260px;
+      background-color: var(--bg-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .photo-placeholder {
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .photo-placeholder span {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 400;
+      margin-top: 4px;
+    }
+
+    .badge-row {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .category-badge {
+      background-color: rgba(255, 255, 255, 0.95);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .card-body {
+      padding: 18px;
+    }
+
+    .card-meta {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      white-space: pre-line;
+    }
+
+    .contact-row {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 14px;
+      margin-bottom: 10px;
+    }
+
+    .btn-wa {
+      display: block;
+      text-align: center;
+      width: 100%;
+      padding: 12px;
+      background-color: var(--accent-dark);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .btn-wa:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background-color: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px dashed var(--border-color);
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="badge-prodi">
+        <span class="badge-dot"></span>
+        Manajemen Pendidikan Islam
+      </div>
+      <h1>Daur Ulang <span>Plastik</span> Menjadi Produk</h1>
+      <p class="subtitle">
+        Katalog produk kreatif mahasiswa hasil daur ulang limbah plastik menjadi media edukasi dan barang bernilai guna.
+      </p>
+      <p class="institution">Fakultas Tarbiyah &bull; IAIN Parepare</p>
+    </header>
+
+    <div class="search-box">
+      <span class="search-icon">&#128269;</span>
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Cari produk atau kelompok..."
+        oninput="renderProducts()"
+      />
+    </div>
+
+    <div class="filter-group" id="filterGroup">
+      <button type="button" class="filter-btn active" data-group="Semua">Semua</button>
+      <button type="button" class="filter-btn" data-group="Kelompok 1">Kelompok 1</button>
+      <button type="button" class="filter-btn" data-group="Kelompok 2">Kelompok 2</button>
+      <button type="button" class="filter-btn" data-group="Kelompok 3">Kelompok 3</button>
+    </div>
+
+    <main class="product-list" id="productList"></main>
+
+    <footer class="footer">
+      &copy; 2026 Program Studi Manajemen Pendidikan Islam<br />
+      Fakultas Tarbiyah, IAIN Parepare
+    </footer>
+  </div>
+
+  <script>
+    var products = [
+      {
+        group: "Kelompok 1",
+        code: "1a",
+        title: "Planetika",
+        image: "https://drive.google.com/thumbnail?id=1Rq9pvohf-EEuVuJTv5nObo__80QZKzoR&sz=w1000",
+        description:
+          "Planetika adalah miniatur edukasi tata surya interaktif yang 100% dibuat secara handmade dari material daur ulang. Kerangka planetnya memanfaatkan limbah sampah plastik yang dibentuk bulat kokoh, kemudian dilapisi dengan adonan clay warna-warni yang bertekstur detail. Latar belakang ruang angkasa yang pekat memanfaatkan upcycling kantong plastik (kresek) hitam bekas, sementara jalur lintasan orbitnya dirajut rapi menggunakan sisa benang wol bekas.\n\nSelain estetik untuk dipajang di ruang kelas, Planetika juga sangat cocok digunakan sebagai media pembelajaran yang seru dan edukatif bagi anak TK. Bukan sekadar hiasan edukatif, Planetika adalah bukti nyata bahwa barang bekas bisa diubah menjadi karya kreatif, bermakna, dan ramah lingkungan!",
+        phoneDisplay: "0895322350978",
+        phone: "62895322350978"
+      },
+      {
+        group: "Kelompok 1",
+        code: "1b",
+        title: "Kawaii Charm",
+        image: "https://drive.google.com/thumbnail?id=1nfgYrTc9xpam25Jsqloj4lI0TotFFzbR&sz=w1000",
+        description:
+          "Kawaii Charm adalah gantungan kunci dan hiasan tas handmade yang dibuat dari tutup botol bekas yang dilelehkan menjadi motif marbling unik dan beda di setiap potongannya, lalu dipadukan dengan manik-manik menggemaskan. Ringan, catchy, dan siap bikin tampilan tas atau kuncimu makin standout—pas juga dijadikan souvenir atau hadiah kecil yang berkesan dan ramah lingkungan!",
+        phoneDisplay: "0895322350978",
+        phone: "62895322350978"
+      },
+      {
+        group: "Kelompok 2",
+        code: "2a",
+        title: "EcoSweep",
+        image: "https://drive.google.com/thumbnail?id=10snT9MwUiBa-nvk5HYaazTxy8c7Mfz6H&sz=w1000",
+        description:
+          "EcoSweep memiliki keunggulan karena dibuat dengan memanfaatkan botol plastik bekas menjadi produk yang bermanfaat sebagai alat kebersihan. Penggunaan bahan bekas dapat membantu mengurangi sampah plastik sekaligus menekan biaya pembuatan. Selain itu, EcoSweep menggunakan pegangan kayu agar mudah digunakan serta tambahan cat hijau untuk memperindah tampilannya. Produk ini juga memiliki nilai kreativitas karena mengubah barang yang sudah tidak terpakai menjadi barang yang memiliki nilai guna dan nilai jual.",
+        phoneDisplay: "082259454335",
+        phone: "6282259454335"
+      },
+      {
+        group: "Kelompok 2",
+        code: "2b",
+        title: "EduCount",
+        image: "https://drive.google.com/thumbnail?id=1-mnYQQyy40xDKblWDokmTHklf1kZWDw7&sz=w1000",
+        description:
+          "EduCount memiliki keunggulan sebagai alat peraga pembelajaran yang membantu peserta didik memahami konsep penjumlahan secara lebih mudah dan menyenangkan. Penggunaan tutup botol sebagai media berhitung memungkinkan peserta didik melakukan praktik menghitung secara langsung. Selain itu, penggunaan papan, warna biru, dan gambar hasil cetak membuat tampilannya lebih menarik. Produk ini juga mudah digunakan dan dapat menjadi media pembelajaran alternatif bagi peserta didik PAUD, TK, maupun SD.",
+        phoneDisplay: "082259454335",
+        phone: "6282259454335"
+      },
+      {
+        group: "Kelompok 3",
+        code: "3a",
+        title: "Meja 2inOne",
+        image: "https://drive.google.com/thumbnail?id=175qMaYmCMUHY2-Zw1ZNr7jeJM09P64jZ&sz=w1000",
+        description:
+          "Deskripsi Produk:\nMeja 2inOne merupakan produk multifungsi yang dirancang untuk memberikan kenyamanan dan kepraktisan dalam satu produk. Produk ini memiliki dua fungsi, yaitu sebagai meja belajar dan kursi sofa mini yang dapat digunakan sesuai kebutuhan. Dengan desain yang praktis dan kreatif, Meja 2inOne cocok digunakan untuk menunjang aktivitas belajar maupun bersantai. Produk ini mampu menahan beban pengguna hingga maksimal 60 kg.\nMeja 2inOne menjadi solusi sederhana untuk memanfaatkan ruang secara lebih efisien dengan menghadirkan dua fungsi dalam satu produk.",
+        phoneDisplay: "085951163550",
+        phone: "6285951163550"
+      },
+      {
+        group: "Kelompok 3",
+        code: "3b",
+        title: "Kalender Permanen Edukatif",
+        image: "https://drive.google.com/thumbnail?id=1dgaSv2-i9kFzAlMUSnVm7vay-uBpZFhf&sz=w1000",
+        description:
+          "Deskripsi Produk:\nKalender Permanen Edukatif merupakan media pembelajaran kreatif yang dibuat dengan memanfaatkan bahan daur ulang berupa papan dan tutup botol bekas. Produk ini dilengkapi dengan penanda hari, tanggal, dan bulan yang dapat dipindahkan sesuai kebutuhan.\nKalender ini berfungsi sebagai penunjuk waktu sekaligus media edukasi untuk membantu anak-anak mengenal nama hari, angka, tanggal, dan bulan dengan cara yang menyenangkan. Selain praktis dan dapat digunakan berulang kali, produk ini juga mengajarkan pentingnya kreativitas dan pemanfaatan barang bekas menjadi sesuatu yang bernilai guna.",
+        phoneDisplay: "085951163550",
+        phone: "6285951163550"
+      }
+    ];
+
+    var activeGroup = "Semua";
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderProducts() {
+      var listEl = document.getElementById("productList");
+      var query = document.getElementById("searchInput").value.toLowerCase().trim();
+
+      var filtered = products.filter(function (item) {
+        var matchGroup = activeGroup === "Semua" || item.group === activeGroup;
+        var matchQuery =
+          !query ||
+          item.title.toLowerCase().indexOf(query) !== -1 ||
+          item.group.toLowerCase().indexOf(query) !== -1 ||
+          item.description.toLowerCase().indexOf(query) !== -1;
+        return matchGroup && matchQuery;
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="empty-state">Produk tidak ditemukan.</div>';
+        return;
+      }
+
+      var html = "";
+      for (var i = 0; i < filtered.length; i++) {
+        var item = filtered[i];
+        var waText = encodeURIComponent(
+          "Halo, saya ingin menanyakan/memesan produk " + item.title + " (" + item.group + ")."
+        );
+
+        var imageHtml = item.image
+          ? '<img src="' + escapeHtml(item.image) + '" alt="Foto produk ' + escapeHtml(item.title) + '" />'
+          : '<div class="photo-placeholder">Foto Produk ' +
+              escapeHtml(item.title) +
+              "<span>Tambahkan link gambar pada field <code>image</code></span></div>";
+
+        html +=
+          '<article class="card">' +
+            '<div class="card-image-wrap">' +
+              imageHtml +
+              '<div class="badge-row">' +
+                '<span class="category-badge">' + escapeHtml(item.group) + "</span>" +
+              "</div>" +
+            "</div>" +
+            '<div class="card-body">' +
+              '<div class="card-meta">Bagian ' + escapeHtml(item.code) + "</div>" +
+              '<h2 class="card-title">' + escapeHtml(item.title) + "</h2>" +
+              '<p class="card-desc">' + escapeHtml(item.description) + "</p>" +
+              '<div class="contact-row">Kontak WA: ' + escapeHtml(item.phoneDisplay) + "</div>" +
+              '<a class="btn-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/' +
+                encodeURIComponent(item.phone) +
+                "?text=" +
+                waText +
+              '">Pesan via WhatsApp</a>' +
+            "</div>" +
+          "</article>";
+      }
+
+      listEl.innerHTML = html;
+    }
+
+    document.getElementById("filterGroup").addEventListener("click", function (e) {
+      var btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+
+      activeGroup = btn.getAttribute("data-group");
+      var buttons = document.querySelectorAll(".filter-btn");
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove("active");
+      }
+      btn.classList.add("active");
+      renderProducts();
+    });
+
+    renderProducts();
+  </script>
+</body>
+</html>
